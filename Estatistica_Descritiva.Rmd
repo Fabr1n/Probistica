@@ -424,6 +424,73 @@ O gráfico de barras representa categorias ou valores discretos, sendo as barras
 
 O histograma representa a distribuição de uma variável quantitativa contínua agrupada em intervalos de classe. Suas barras não são  espaçadas, representando a continuidade dos intervalos. Para classes de mesma amplitude, a altura das barras é proporcional à frequência de cada classe.
 
+# Questão 5 - Medidas de tendência central e posição
+
+### a) Média aritmética, mediana e moda
+
+```{r}
+# Média aritmética
+media_sal <- mean(dados$salario)
+media_sal
+
+# Mediana
+mediana_sal <- median(dados$salario)
+mediana_sal
+
+# Frequência dos salários para verificação da moda
+freq_sal <- table(dados$salario)
+max(freq_sal)
+```
+
+Observa-se que a média aritmética dos salários é de aproximadamente 11,12 salários mínimos e a mediana é de aproximadamente 10,17 salários mínimos. Como a frequência máxima observada é igual a 1, nenhum valor se repete na amostra e a distribuição é amodal, ou seja, não possui moda.
+
+### b) Quartis (Q1 e Q3), percentis (P10 e P90) e método de cálculo
+
+```{r}
+# Cálculo de Q1, Q3, P10 e P90 pelo método padrão do R (type = 7)
+quantis_sal <- quantile(dados$salario, probs = c(0.25, 0.75, 0.10, 0.90))
+quantis_sal
+```
+
+Os resultados demonstram que o primeiro quartil (Q1) é de aproximadamente 7,55 salários mínimos, o terceiro quartil (Q3) é de 14,06 salários mínimos, o décimo percentil (P10) é de aproximadamente 6,00 salários mínimos e o nonagésimo percentil (P90) é de aproximadamente 16,94 salários mínimos. Para o cálculo, foi utilizado o método padrão da função quantile() do R (type = 7), que obtém os quantis por interpolação linear entre as observações ordenadas.
+
+### c) Ponto médio entre o menor e o maior salário
+
+```{r}
+# Ponto médio entre o menor e o maior salário
+ponto_medio_sal <- (min(dados$salario) + max(dados$salario)) / 2
+ponto_medio_sal
+```
+
+Considerando o menor salário observado (4,00 salários mínimos) e o maior salário observado (23,30 salários mínimos), o ponto médio entre os extremos é de 13,65 salários mínimos.
+
+### d) Média ponderada usando a tabela da Questão 3
+
+```{r}
+# Média ponderada usando os pontos médios e as frequências absolutas das classes
+media_agrupada <- sum(tabela_salario$P_medio * tabela_salario$F_abs) / sum(tabela_salario$F_abs)
+media_agrupada
+```
+
+Utilizando os pontos médios das classes (6, 10, 14, 18 e 22) e as respectivas frequências absolutas (10, 12, 8, 5 e 1) como pesos, obtém-se uma média ponderada de aproximadamente 11,22 salários mínimos.
+
+### e) Comparação entre a média agrupada e a média dos dados originais
+
+```{r}
+# Diferença entre a média ponderada agrupada e a média dos dados originais
+diferenca_medias <- media_agrupada - media_sal
+diferenca_medias
+```
+
+A média ponderada agrupada (aproximadamente 11,22 salários mínimos) apresenta um valor 0,10 salário mínimo superior à média calculada com os dados originais (aproximadamente 11,12 salários mínimos).
+
+Essa pequena diferença ocorre porque, no agrupamento em classes, os salários individuais de cada funcionário são substituídos pelo ponto médio do respectivo intervalo, assumindo que os valores se distribuem de forma uniforme dentro de cada classe.
+
+### f) Adequação da média como medida do salário típico
+
+Observa-se que a média salarial (11,12 salários mínimos) é superior à mediana (10,17 salários mínimos), refletindo uma assimetria à direita na distribuição. Enquanto a maioria dos funcionários se concentra nas faixas mais baixas, com 61,11% recebendo menos de 12 salários mínimos, poucos salários mais elevados (até 23,30 salários mínimos) elevam o valor da média.
+
+Como a média sofre influência direta desses valores extremos, a mediana (10,17 salários mínimos) representa de maneira mais adequada o salário típico da maioria dos funcionários.
 
 # Questão 6 - Variabilidade dos salários
 
@@ -487,6 +554,64 @@ O boxplot também não mostra pontos fora dos limites. A amplitude dos salários
 ### e) Interpretação da variabilidade salarial
 
 O desvio-padrão é 4,59 salários mínimos e o coeficiente de variação é 41,25%. Isso mostra que os salários variam bastante em relação à média. A metade central dos valores está entre 7,55 e 14,06 salários mínimos.
+
+# Questão 7 - Escore padronizado (Z-score)
+
+### a) Cálculo do escore Z de cada salário
+
+```{r}
+# Média e desvio-padrão amostral dos salários
+media_sal <- mean(dados$salario)
+dp_sal <- sd(dados$salario)
+
+# Cálculo do escore Z de cada salário
+z_salario <- (dados$salario - media_sal) / dp_sal
+round(z_salario, 4)
+```
+
+Os escores padronizados (Z) foram obtidos subtraindo a média amostral (aproximadamente 11,12 salários mínimos) de cada salário e dividindo o resultado pelo desvio-padrão amostral (aproximadamente 4,59 salários mínimos).
+
+### b) Acréscimo da coluna com os escores ao data.frame
+
+```{r}
+# Inclusão da coluna z_salario no data.frame
+dados$z_salario <- z_salario
+
+# Visualização das seis primeiras observações com a nova coluna
+head(dados[, c("funcionario", "salario", "z_salario")], 6)
+```
+
+A coluna `z_salario` foi incorporada ao banco de dados `dados`, associando cada funcionário ao seu respectivo valor padronizado.
+
+### c) Funcionários com maior e menor escore Z
+
+```{r}
+# Identificação do funcionário com maior escore Z
+dados[which.max(dados$z_salario), c("funcionario", "salario", "z_salario")]
+
+# Identificação do funcionário com menor escore Z
+dados[which.min(dados$z_salario), c("funcionario", "salario", "z_salario")]
+```
+
+Observa-se que o funcionário com maior escore padronizado é o funcionário 36, com salário de 23,30 salários mínimos e escore Z de aproximadamente 2,65. Já o funcionário com menor escore padronizado é o funcionário 1, com salário de 4,00 salários mínimos e escore Z de aproximadamente -1,55.
+
+### d) Contagem de funcionários com Z > 1 e Z < -1
+
+```{r}
+# Contagem de funcionários com Z > 1
+sum(dados$z_salario > 1)
+
+# Contagem de funcionários com Z < -1
+sum(dados$z_salario < -1)
+```
+
+Os resultados demonstram que 7 funcionários apresentam escore Z superior a 1 (salários acima de 15,71 salários mínimos) e 5 funcionários apresentam escore Z inferior a -1 (salários abaixo de 6,53 salários mínimos), totalizando 12 funcionários situados a mais de um desvio-padrão de distância da média.
+
+### e) Interpretação dos valores positivos, negativos e nulos
+
+Os valores positivos (Z > 0) indicam salários acima da média geral da amostra (11,12 salários mínimos), expressando quantos desvios-padrão (4,59 salários mínimos) o rendimento está acima dessa referência. Na base analisada, 15 funcionários possuem escore positivo.
+Os valores negativos (Z < 0) indicam salários abaixo da média geral, medindo quantos desvios-padrão o salário se encontra abaixo da média. Na base analisada, 21 funcionários apresentam escore negativo.
+O valor nulo (Z = 0) representa um salário exatamente igual à média aritmética da amostra (11,12 salários mínimos). Como nenhum funcionário recebe esse valor exato, não há escore igual a zero na base, sendo o funcionário 21 (salário de 11,06 salários mínimos e Z de aproximadamente -0,01) o mais próximo da média.
 
 # Questão 8 - Salários por grau de instrução
 
