@@ -274,7 +274,7 @@ freq_abs_sal <- table(classes_sal)
 freq_abs_sal
 ```
 
-Para $n = 36$ observações, tanto a regra da raiz ($\sqrt{36} = 6$) quanto a regra de Sturges ($1 + 3{,}322 \log_{10}(36) \approx 6{,}17$) sugerem inicialmente $k = 6$ classes. Dividindo a amplitude total ($19{,}30$) por $6$, obtém-se $h = 3{,}22$, que, arredondado para o maior inteiro conforme o critério da disciplina, resulta na amplitude $h = 4$ salários mínimos (arredondar para $h = 3$ deixaria o valor máximo `23,30` fora das 6 classes). Partindo do mínimo (`4,00`) com largura $h = 4$, apenas **5 classes** (`[4, 8)`, `[8, 12)`, `[12, 16)`, `[16, 20)` e `[20, 24]`) já abrangem todos os dados até `23,30`; uma eventual 6ª classe (`[24, 28]`) ficaria vazia (frequência zero). Portanto, optou-se por $k = 5$ classes de amplitude $h = 4$, mantendo limites inteiros, nenhuma classe vazia e o mesmo agrupamento clássico de Bussab e Morettin para essa base.
+Para 36 observações, a regra de Sturges sugere cerca de 6 classes. A largura calculada é $19{,}30 / 6 \approx 3{,}22$ salários mínimos; usamos largura 4 para manter limites inteiros e incluir todos os salários. Com essa largura, 5 classes, de 4 a 24, cobrem os dados. Uma sexta classe ficaria vazia. Assim, usamos os intervalos `[4, 8)`, `[8, 12)`, `[12, 16)`, `[16, 20)` e `[20, 24]`.
 
 ### c) Limites, pontos médios, frequências absolutas, relativas e acumuladas
 
@@ -319,7 +319,7 @@ Nas duas primeiras classes (`[4, 8)` e `[8, 12)`), concentram-se 22 dos 36 funci
 
 ### e) Informações preservadas e perdidas pelo agrupamento
 
-O agrupamento em classes **preserva** a visão geral da distribuição dos salários, a faixa de variação (entre 4 e 24 salários mínimos), a forma como os dados se concentram nos intervalos (mostrando maior concentração até 12 salários mínimos e redução gradual nas faixas superiores) e as frequências absolutas, relativas e acumuladas por faixa. Por outro lado, **perdem-se** os valores individuais exatos de cada observação dentro das classes: apenas pela tabela agrupada não é possível recuperar o salário específico de cada funcionário, nem os valores exatos do mínimo, do máximo ou da mediana, passando-se a utilizar os pontos médios como representantes de cada intervalo em cálculos aproximados.
+O agrupamento facilita ver em quais faixas os salários se concentram e mostra as frequências de cada classe. Os pontos médios também podem ser usados para calcular uma média aproximada. Em compensação, os salários individuais se perdem: com a tabela sozinha, não é possível recuperar os valores de cada funcionário nem calcular exatamente a média e a mediana. Os limites das classes vão de 4 a 24, embora o maior salário observado seja 23,30.
 
 # Questão 4 - Representações gráficas
 
@@ -414,7 +414,7 @@ boxplot(
 )
 ```
 
-Observa-se que as medianas salariais aumentam conforme o grau de instrução. Os funcionários com 1º grau apresentam mediana de aproximadamente 7,13 salários mínimos, os com 2º grau apresentam mediana de 10,91 e os com ensino superior apresentam mediana de 16,74 salários mínimos.
+As medianas aumentam entre os grupos: 7,12 salários mínimos no 1º grau, 10,91 no 2º grau e 16,74 no ensino superior.
 
 Os boxplots também permitem comparar a dispersão salarial dentro de cada grupo. Os grupos com 2º grau e ensino superior apresentam maior dispersão dos 50% centrais dos salários em comparação ao grupo com 1º grau.
 
@@ -488,9 +488,7 @@ Essa pequena diferença ocorre porque, no agrupamento em classes, os salários i
 
 ### f) Adequação da média como medida do salário típico
 
-Observa-se que a média salarial (11,12 salários mínimos) é superior à mediana (10,17 salários mínimos), refletindo uma assimetria à direita na distribuição. Enquanto a maioria dos funcionários se concentra nas faixas mais baixas, com 61,11% recebendo menos de 12 salários mínimos, poucos salários mais elevados (até 23,30 salários mínimos) elevam o valor da média.
-
-Como a média sofre influência direta desses valores extremos, a mediana (10,17 salários mínimos) representa de maneira mais adequada o salário típico da maioria dos funcionários.
+A média (11,12 salários mínimos) ficou acima da mediana (10,17), em parte porque alguns salários mais altos puxam a média para cima. Ainda assim, 61,11% dos funcionários recebem menos de 12 salários mínimos. Para descrever o centro dos salários desta base, a mediana parece mais adequada.
 
 # Questão 6 - Variabilidade dos salários
 
@@ -660,19 +658,18 @@ boxplot(salario ~ grau_instrucao, data = dados,
         col = c("lightblue", "lightgreen", "pink"))
 ```
 
-As médias e medianas seguem uma ordem parecida entre os grupos: os valores são menores no grupo com 1º grau e maiores no grupo com ensino superior. O boxplot mostra também a variação dos salários dentro de cada grupo.
+As médias e medianas aumentam entre os grupos. O boxplot mostra a variação dos salários em cada nível de instrução.
 
 ### e) Conclusão
 
-Foram analisados os salários de 36 funcionários.\
-Os valores vão de 4,00 a 23,30 salários mínimos.\
+Os salários dos 36 funcionários vão de 4,00 a 23,30 salários mínimos.\
 A média geral é 11,12 e a mediana é 10,17 salários mínimos.\
 No grupo com 1º grau, a média é 7,84 e a mediana é 7,12.\
 No grupo com 2º grau, a média é 11,53 e a mediana é 10,91.\
 No grupo com ensino superior, a média é 16,48 e a mediana é 16,74.\
-O grupo com ensino superior apresenta a maior média.\
-O desvio-padrão também é maior nesse grupo, cerca de 4,50 salários mínimos.\
-Os boxplots ajudam a comparar a mediana e a variação dos salários dos grupos.\
-Esses resultados descrevem os funcionários desta base.\
-Eles não permitem afirmar que o grau de instrução seja a causa das diferenças salariais.\
-Na gestão de pessoas, a comparação pode ajudar a observar como os salários estão distribuídos entre os níveis de instrução.
+O grupo com ensino superior tem a maior média salarial.\
+Ele também apresenta o maior desvio-padrão, cerca de 4,50 salários mínimos.\
+Os boxplots mostram diferenças nas medianas e na variação dos salários.\
+Isso pode ser levado em conta ao revisar as faixas de remuneração.\
+Os resultados descrevem os funcionários desta base.\
+Não permitem concluir que a escolaridade cause as diferenças salariais.
