@@ -1,7 +1,7 @@
 ---
 title: "Atividade Avaliativa - Estatística Descritiva no R"
 author: "Tiago, Paulo, Gabriel, Matheus e Nicollas"
-date: "25 de novembro de 2026"
+date: "29 de novembro de 2026"
 output: pdf_document
 ---
 
