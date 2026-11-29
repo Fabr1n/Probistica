@@ -358,6 +358,8 @@ pie(
 
 O gráfico demonstra que 55,56% dos funcionários são casados (20 funcionários) e 44,44% são solteiros (16 funcionários). Portanto, há uma predominância de funcionários casados.
 
+\newpage
+
 ### c) Histograma de salário com as classes da Questão 3
 
 ```{r}
@@ -383,6 +385,8 @@ axis(2, at = seq(0, 14, by = 2), las = 1)
 
 A maior concentração de funcionários está na classe de 8 a menos de 12 salários mínimos, com 12 funcionários (33,33%). A frequência diminui progressivamente a partir de 12 salários mínimos, indicando uma maior concentração nos salários mais baixos.
 
+\newpage
+
 ### d) Boxplot de salário
 
 ```{r}
@@ -397,6 +401,8 @@ boxplot(
 ```
 
 O boxplot apresenta uma mediana de aproximadamente 10,17 salários mínimos, com valores variando entre 4,00 e 23,30 salários mínimos. Observa-se maior extensão da distribuição em direção aos salários mais elevados, sem a presença de valores discrepantes (outliers).
+
+\newpage
 
 ### e) Boxplots comparativos de salário por grau de instrução
 
@@ -417,6 +423,8 @@ boxplot(
 As medianas aumentam entre os grupos: 7,12 salários mínimos no 1º grau, 10,91 no 2º grau e 16,74 no ensino superior.
 
 Os boxplots também permitem comparar a dispersão salarial dentro de cada grupo. Os grupos com 2º grau e ensino superior apresentam maior dispersão dos 50% centrais dos salários em comparação ao grupo com 1º grau.
+
+\newpage
 
 ### Diferença entre gráfico de barras e histograma
 
