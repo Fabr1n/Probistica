@@ -3,6 +3,15 @@ title: "Atividade Avaliativa - Estatística Descritiva no R"
 author: "Tiago, Paulo, Gabriel, Matheus e Nicollas"
 date: "29 de novembro de 2026"
 output: pdf_document
+header-includes:
+  - \usepackage{microtype}
+  - \usepackage{needspace}
+  - \usepackage{etoolbox}
+  - \pretocmd{\section}{\Needspace{5\baselineskip}}{}{}
+  - \pretocmd{\subsubsection}{\Needspace{4\baselineskip}}{}{}
+  - \clubpenalty=10000
+  - \widowpenalty=10000
+  - \emergencystretch=2em
 ---
 
 ## Integrantes do grupo
@@ -12,6 +21,8 @@ output: pdf_document
 3. Paulo Cesar Martins dos Santos - Curso: Engenharia de Software - Matrícula: 202406174
 4. Gabriel Alves Martins - Curso: Engenharia de Software - Matrícula: 202604072
 5. Matheus Marquez de Carvalho Rodrigues - Curso: Engenharia de Software - Matrícula: 202604079
+
+\newpage
 
 ```{r dados, include=FALSE}
 # Dados do arquivo dados-bussab.txt, incluídos aqui para deixar o relatório em um só arquivo.
@@ -94,6 +105,8 @@ names(dados) <- c("funcionario", "estado_civil", "grau_instrucao", "filhos",
 names(dados)
 ```
 
+\Needspace{10\baselineskip}
+
 Classificação quanto à natureza estatística:
 
 - `funcionario`: identificador (número do funcionário).
@@ -138,6 +151,8 @@ dados$idade <- dados$idade_anos + dados$idade_meses / 12
 # Seis primeiras observações das colunas de idade
 head(dados[, c("idade_anos", "idade_meses", "idade")], 6)
 ```
+
+\newpage
 
 # Questão 2 - Tabelas de frequências
 
@@ -199,6 +214,8 @@ tabela_reg_pct <- data.frame(
 )
 tabela_reg_pct
 ```
+
+\newpage
 
 ### c) Categoria modal de cada variável
 
@@ -302,6 +319,8 @@ tabela_salario
 
 Observa-se que a classe com maior concentração de funcionários é `[8,12)`, com 12 funcionários (33,33%), seguida por `[4,8)`, com 10 funcionários (27,78%). A partir de 12 salários mínimos a frequência diminui progressivamente até a última faixa (`[20,24]`), com apenas 1 funcionário (2,78%).
 
+\newpage
+
 ### d) Proporção de funcionários nas duas primeiras classes
 
 ```{r}
@@ -321,6 +340,8 @@ Nas duas primeiras classes (`[4, 8)` e `[8, 12)`), concentram-se 22 dos 36 funci
 
 O agrupamento facilita ver em quais faixas os salários se concentram e mostra as frequências de cada classe. Os pontos médios também podem ser usados para calcular uma média aproximada. Em compensação, os salários individuais se perdem: com a tabela sozinha, não é possível recuperar os valores de cada funcionário nem calcular exatamente a média e a mediana. Os limites das classes vão de 4 a 24, embora o maior salário observado seja 23,30.
 
+\newpage
+
 # Questão 4 - Representações gráficas
 
 ### a) Gráfico de barras para grau de instrução
@@ -338,6 +359,8 @@ barplot(
 ```
 
 Observa-se que o 2º grau é o nível de instrução mais frequente, com 18 funcionários (50,00%), seguido pelo 1º grau, com 12 funcionários (33,33%), e pelo ensino superior, com 6 funcionários (16,67%).
+
+\newpage
 
 ### b) Gráfico de setores para estado civil
 
@@ -547,6 +570,8 @@ outliers
 
 Não há salários fora dos limites calculados, portanto não foram identificados outliers por esse critério.
 
+\newpage
+
 ### d) Comparação com o boxplot
 
 ```{r}
@@ -560,6 +585,8 @@ O boxplot também não mostra pontos fora dos limites. A amplitude dos salários
 ### e) Interpretação da variabilidade salarial
 
 O desvio-padrão é 4,59 salários mínimos e o coeficiente de variação é 41,25%. Isso mostra que os salários variam bastante em relação à média. A metade central dos valores está entre 7,55 e 14,06 salários mínimos.
+
+\newpage
 
 # Questão 7 - Escore padronizado (Z-score)
 
@@ -589,6 +616,8 @@ head(dados[, c("funcionario", "salario", "z_salario")], 6)
 
 A coluna `z_salario` foi incorporada ao banco de dados `dados`, associando cada funcionário ao seu respectivo valor padronizado.
 
+\newpage
+
 ### c) Funcionários com maior e menor escore Z
 
 ```{r}
@@ -600,6 +629,8 @@ dados[which.min(dados$z_salario), c("funcionario", "salario", "z_salario")]
 ```
 
 Observa-se que o funcionário com maior escore padronizado é o funcionário 36, com salário de 23,30 salários mínimos e escore Z de aproximadamente 2,65. Já o funcionário com menor escore padronizado é o funcionário 1, com salário de 4,00 salários mínimos e escore Z de aproximadamente -1,55.
+
+\newpage
 
 ### d) Contagem de funcionários com Z > 1 e Z < -1
 
@@ -634,6 +665,8 @@ mediana <- aggregate(salario ~ grau_instrucao, data = dados, median)
 desvio <- aggregate(salario ~ grau_instrucao, data = dados, sd)
 ```
 
+\newpage
+
 ### b) Tabela comparativa
 
 ```{r}
@@ -654,6 +687,8 @@ tabela$Grau_de_instrucao[which.max(tabela$Desvio_padrao)]
 ```
 
 O grupo com ensino superior tem a maior média salarial. Esse grupo também tem o maior desvio-padrão.
+
+\newpage
 
 ### d) Comparação com os boxplots
 
