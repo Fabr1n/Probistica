@@ -555,6 +555,64 @@ O boxplot também não mostra pontos fora dos limites. A amplitude dos salários
 
 O desvio-padrão é 4,59 salários mínimos e o coeficiente de variação é 41,25%. Isso mostra que os salários variam bastante em relação à média. A metade central dos valores está entre 7,55 e 14,06 salários mínimos.
 
+# Questão 7 - Escore padronizado (Z-score)
+
+### a) Cálculo do escore Z de cada salário
+
+```{r}
+# Média e desvio-padrão amostral dos salários
+media_sal <- mean(dados$salario)
+dp_sal <- sd(dados$salario)
+
+# Cálculo do escore Z de cada salário
+z_salario <- (dados$salario - media_sal) / dp_sal
+round(z_salario, 4)
+```
+
+Os escores padronizados (Z) foram obtidos subtraindo a média amostral (aproximadamente 11,12 salários mínimos) de cada salário e dividindo o resultado pelo desvio-padrão amostral (aproximadamente 4,59 salários mínimos).
+
+### b) Acréscimo da coluna com os escores ao data.frame
+
+```{r}
+# Inclusão da coluna z_salario no data.frame
+dados$z_salario <- z_salario
+
+# Visualização das seis primeiras observações com a nova coluna
+head(dados[, c("funcionario", "salario", "z_salario")], 6)
+```
+
+A coluna `z_salario` foi incorporada ao banco de dados `dados`, associando cada funcionário ao seu respectivo valor padronizado.
+
+### c) Funcionários com maior e menor escore Z
+
+```{r}
+# Identificação do funcionário com maior escore Z
+dados[which.max(dados$z_salario), c("funcionario", "salario", "z_salario")]
+
+# Identificação do funcionário com menor escore Z
+dados[which.min(dados$z_salario), c("funcionario", "salario", "z_salario")]
+```
+
+Observa-se que o funcionário com maior escore padronizado é o funcionário 36, com salário de 23,30 salários mínimos e escore Z de aproximadamente 2,65. Já o funcionário com menor escore padronizado é o funcionário 1, com salário de 4,00 salários mínimos e escore Z de aproximadamente -1,55.
+
+### d) Contagem de funcionários com Z > 1 e Z < -1
+
+```{r}
+# Contagem de funcionários com Z > 1
+sum(dados$z_salario > 1)
+
+# Contagem de funcionários com Z < -1
+sum(dados$z_salario < -1)
+```
+
+Os resultados demonstram que 7 funcionários apresentam escore Z superior a 1 (salários acima de 15,71 salários mínimos) e 5 funcionários apresentam escore Z inferior a -1 (salários abaixo de 6,53 salários mínimos), totalizando 12 funcionários situados a mais de um desvio-padrão de distância da média.
+
+### e) Interpretação dos valores positivos, negativos e nulos
+
+Os valores positivos (Z > 0) indicam salários acima da média geral da amostra (11,12 salários mínimos), expressando quantos desvios-padrão (4,59 salários mínimos) o rendimento está acima dessa referência. Na base analisada, 15 funcionários possuem escore positivo.
+Os valores negativos (Z < 0) indicam salários abaixo da média geral, medindo quantos desvios-padrão o salário se encontra abaixo da média. Na base analisada, 21 funcionários apresentam escore negativo.
+O valor nulo (Z = 0) representa um salário exatamente igual à média aritmética da amostra (11,12 salários mínimos). Como nenhum funcionário recebe esse valor exato, não há escore igual a zero na base, sendo o funcionário 21 (salário de 11,06 salários mínimos e Z de aproximadamente -0,01) o mais próximo da média.
+
 # Questão 8 - Salários por grau de instrução
 
 ### a) Média, mediana e desvio-padrão por grau de instrução
